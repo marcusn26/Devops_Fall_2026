@@ -19,3 +19,21 @@ jobs:
           echo "my name is Marcus"
           echo "Secret: ${{ secrets.MY_SECRET }}"
           echo "Variable: ${{ vars.MY_VARIABLE }}"
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses:
+          actions/checkout@v7
+      - run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+          .venv/bin/python -m unittest discover -s tests -v
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "Deploying..."
