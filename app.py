@@ -4,8 +4,8 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 # Change both constants in Lab 3, then build a DIFFERENT image.
-CODE_VERSION = "v1"
-GREETING = "Hello from the original Flask release"
+# CODE_VERSION = "v1"
+# GREETING = "Hello from the original Flask release"
 CODE_VERSION_2 = "v2"
 GREETING_2 = "Let's get dinner soon!"
 
@@ -16,7 +16,7 @@ def index():
 
 @app.get("/version")
 def version():
-    return jsonify(version=CODE_VERSION)
+    return jsonify(version=CODE_VERSION_2)
 
 @app.get("/health")
 def health():
