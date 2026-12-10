@@ -10,8 +10,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses:
-        actions/checkout@v7
+          actions/checkout@v7
       - run:
-        python3 -m venv .venv
-        .venv/bin/pip install -r requirements.txt
-        .venv/bin/python -m unittest discover -s tests -v
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+          .venv/bin/python -m unittest discover -s tests -v
+      - echo:
+          "my name is Marcus"
+          
